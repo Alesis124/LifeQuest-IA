@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+*.pyc
+*.zip
+*.npz
+*.onnx
+*.sqlite*
+*.npy
+.env*
+build/
+dist/

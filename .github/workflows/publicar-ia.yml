@@ -1,0 +1,35 @@
+name: Publicar lenguaje de LifeQuest
+on:
+  push:
+    branches: [master]
+    paths: ['ia/lenguaje.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: lifequest-publicar-ia
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.repository == 'Alesis124/LifeQuest-IA' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validar el paquete
+        run: |
+          python3 scripts/publicar_lenguaje.py
+          python3 -m unittest discover -s scripts/tests
+      - name: Publicar solo si el lenguaje ha cambiado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Never publish a stale rerun over a newer version of the dictionary.
+          current="$(gh api "repos/${GITHUB_REPOSITORY}/contents/ia/lenguaje.json?ref=master" --jq .sha)"
+          test "$current" = "$(git rev-parse HEAD:ia/lenguaje.json)" || { echo "El lenguaje ha cambiado en master"; exit 1; }
+          python3 scripts/publicar_lenguaje.py --publicar --con-modelo
