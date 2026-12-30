@@ -1,0 +1,30 @@
+name: Publicar idioma del asistente
+on:
+  push:
+    branches: [master]
+    paths: ['idiomas/**', 'scripts/publicar_idioma.py', '.github/workflows/publicar-idioma.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: lifequest-publicar-idioma
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.repository == 'Alesis124/LifeQuest-IA' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validar el vocabulario
+        run: |
+          python3 scripts/publicar_idioma.py
+          python3 -m unittest discover -s scripts/tests -p test_idioma.py
+      - name: Publicar solo si ha cambiado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publicar_idioma.py --publicar
