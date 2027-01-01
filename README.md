@@ -48,3 +48,14 @@ py -3.13 scripts/pack_model.py datos dist/v2 --revision 2
 ```
 
 Prueba los datos con el motor en la aplicación. Para publicar la revisión validada, ejecuta el segundo comando sin `-WhatIf` con GitHub CLI autenticado. La revisión de pesos se sube junto con `paquete.json`. El ZIP debe quedar por debajo de 100.000.000 bytes. Para mantener también la primera descarga conjunta por debajo de esa cifra, reserva espacio para el JSON.
+
+## Licencia
+
+El código y los archivos de lenguaje propios de este repositorio se publican bajo la [licencia MIT](LICENSE).
+
+Los datos del modelo que se descargan desde Releases no quedan cubiertos por esa licencia. Conservan las suyas:
+
+- Diccionario derivado de Wikcionario: CC BY-SA 4.0.
+- Modelo `paraphrase-multilingual-MiniLM-L12-v2` y su vocabulario: Apache 2.0.
+
+Las atribuciones completas están en [modelo/licencias/LEEME.txt](modelo/licencias/LEEME.txt).
